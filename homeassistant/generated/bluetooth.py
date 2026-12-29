@@ -366,6 +366,11 @@ BLUETOOTH: Final[list[dict[str, bool | str | int | list[int]]]] = [
         "manufacturer_id": 34819,
     },
     {
+        "connectable": True,
+        "domain": "govee_ble_plug",
+        "local_name": "ihoment_H5082_*",
+    },
+    {
         "domain": "homekit_controller",
         "manufacturer_data_start": [
             6,

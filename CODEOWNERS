@@ -784,6 +784,8 @@ AGENTS.md @home-assistant/core
 /tests/components/google_wifi/ @EReaso
 /homeassistant/components/govee_ble/ @bdraco
 /tests/components/govee_ble/ @bdraco
+/homeassistant/components/govee_ble_plug/ @RezaJooyandeh
+/tests/components/govee_ble_plug/ @RezaJooyandeh
 /homeassistant/components/govee_light_local/ @Galorhallen
 /tests/components/govee_light_local/ @Galorhallen
 /homeassistant/components/gpsd/ @fabaff @jrieger

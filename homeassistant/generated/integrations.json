@@ -5786,6 +5786,18 @@
           ],
           "name": "Govee Bluetooth"
         },
+        "govee_ble_plug": {
+          "integration_type": "device",
+          "config_flow": true,
+          "iot_class": "local_push",
+          "categories": [
+            "plugs_switches"
+          ],
+          "connectivity": [
+            "bluetooth"
+          ],
+          "name": "Govee BLE Plug"
+        },
         "govee_light_local": {
           "integration_type": "hub",
           "config_flow": true,

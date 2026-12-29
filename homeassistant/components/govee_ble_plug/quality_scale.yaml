@@ -1,0 +1,116 @@
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration does not register actions.
+  appropriate-polling:
+    status: exempt
+    comment: The integration does not poll; state comes from advertisements.
+  brands: done
+  common-modules: done
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency: done
+  docs-actions:
+    status: exempt
+    comment: The integration does not register actions.
+  docs-conditions:
+    status: exempt
+    comment: The integration does not provide conditions.
+  docs-high-level-description:
+    status: done
+    comment: Requires a home-assistant.io documentation page, not written yet.
+  docs-installation-instructions:
+    status: done
+    comment: Requires a home-assistant.io documentation page, not written yet.
+  docs-removal-instructions:
+    status: done
+    comment: Requires a home-assistant.io documentation page, not written yet.
+  docs-triggers:
+    status: exempt
+    comment: The integration does not provide triggers.
+  entity-event-setup: done
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters:
+    status: exempt
+    comment: The integration has no options flow.
+  docs-installation-parameters:
+    status: todo
+    comment: The integration has no documentation page yet.
+  entity-unavailable: done
+  integration-owner: done
+  log-when-unavailable:
+    status: todo
+    comment: The integration does not log when the plug stops advertising.
+  parallel-updates: done
+  reauthentication-flow: done
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: todo
+  discovery-update-info:
+    status: exempt
+    comment: The Bluetooth address identifies the plug and does not change.
+  discovery: done
+  docs-data-update:
+    status: todo
+    comment: The integration has no documentation page yet.
+  docs-examples:
+    status: todo
+    comment: The integration has no documentation page yet.
+  docs-known-limitations:
+    status: todo
+    comment: The integration has no documentation page yet.
+  docs-supported-devices:
+    status: todo
+    comment: The integration has no documentation page yet.
+  docs-supported-functions:
+    status: todo
+    comment: The integration has no documentation page yet.
+  docs-troubleshooting:
+    status: todo
+    comment: The integration has no documentation page yet.
+  docs-use-cases:
+    status: todo
+    comment: The integration has no documentation page yet.
+  dynamic-devices:
+    status: exempt
+    comment: Each config entry has exactly one device.
+  entity-category:
+    status: exempt
+    comment: The only entities are the outlets, which are primary entities.
+  entity-device-class: done
+  entity-disabled-by-default:
+    status: exempt
+    comment: The only entities are the outlets, which are primary entities.
+  entity-translations: done
+  exception-translations: done
+  icon-translations:
+    status: exempt
+    comment: The outlet device class provides the icons.
+  reconfiguration-flow:
+    status: exempt
+    comment: The plug has no settings; a new key is obtained through reauthentication.
+  repair-issues:
+    status: exempt
+    comment: The integration has no user-fixable issues besides reauthentication.
+  stale-devices:
+    status: exempt
+    comment: Each config entry has exactly one device, removed with the entry.
+
+  # Platinum
+  async-dependency: done
+  inject-websession:
+    status: exempt
+    comment: The library communicates over Bluetooth and does not use HTTP.
+  strict-typing: todo

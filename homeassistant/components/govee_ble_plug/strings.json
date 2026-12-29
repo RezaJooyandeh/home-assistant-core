@@ -1,0 +1,60 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "[%key:common::config_flow::abort::already_configured_device%]",
+      "no_devices_found": "[%key:common::config_flow::abort::no_devices_found%]",
+      "not_supported": "Device not supported"
+    },
+    "error": {
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "pairing_failed": "The plug did not return a valid pairing key.",
+      "pairing_timeout": "No button press was detected in time.",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "flow_title": "{name}",
+    "progress": {
+      "press_button": "Press either button on {name} now."
+    },
+    "step": {
+      "bluetooth_confirm": {
+        "description": "[%key:component::bluetooth::config::step::bluetooth_confirm::description%]"
+      },
+      "pair_failed": {
+        "description": "Pairing with {name} did not complete. Submit to try again."
+      },
+      "reauth_confirm": {
+        "description": "{name} rejected its stored key. Submit to pair it again."
+      },
+      "user": {
+        "data": {
+          "address": "[%key:common::config_flow::data::device%]"
+        },
+        "data_description": {
+          "address": "Select the plug to pair."
+        },
+        "description": "[%key:component::bluetooth::config::step::user::description%]"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "left": {
+        "name": "Left outlet"
+      },
+      "right": {
+        "name": "Right outlet"
+      }
+    }
+  },
+  "exceptions": {
+    "authentication_failed": {
+      "message": "The plug rejected its stored key. Pair it again to continue."
+    },
+    "command_failed": {
+      "message": "The plug did not confirm the command."
+    },
+    "device_not_found": {
+      "message": "Could not find a connectable Bluetooth device at {address}."
+    }
+  }
+}

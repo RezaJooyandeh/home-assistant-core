@@ -329,6 +329,7 @@ FLOWS = {
         "google_weather",
         "google_wifi",
         "govee_ble",
+        "govee_ble_plug",
         "govee_light_local",
         "gpsd",
         "gpslogger",

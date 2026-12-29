@@ -1251,6 +1251,9 @@ goslide-api==0.7.4
 # homeassistant.components.tailwind
 gotailwind==0.4.0
 
+# homeassistant.components.govee_ble_plug
+govee-ble-plug==0.1.1
+
 # homeassistant.components.govee_ble
 govee-ble==1.5.2
 
