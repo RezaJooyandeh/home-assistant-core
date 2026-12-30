@@ -115,4 +115,4 @@ rules:
   inject-websession:
     status: exempt
     comment: The library communicates over Bluetooth and does not use HTTP.
-  strict-typing: todo
+  strict-typing: done
