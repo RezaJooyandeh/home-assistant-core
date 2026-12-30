@@ -18,14 +18,14 @@ rules:
     status: exempt
     comment: The integration does not provide conditions.
   docs-high-level-description:
-    status: done
-    comment: Requires a home-assistant.io documentation page, not written yet.
+    status: todo
+    comment: The integration has no documentation page yet.
   docs-installation-instructions:
-    status: done
-    comment: Requires a home-assistant.io documentation page, not written yet.
+    status: todo
+    comment: The integration has no documentation page yet.
   docs-removal-instructions:
-    status: done
-    comment: Requires a home-assistant.io documentation page, not written yet.
+    status: todo
+    comment: The integration has no documentation page yet.
   docs-triggers:
     status: exempt
     comment: The integration does not provide triggers.
