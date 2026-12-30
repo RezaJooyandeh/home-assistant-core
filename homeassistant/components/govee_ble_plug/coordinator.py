@@ -11,6 +11,7 @@ from homeassistant.components.bluetooth import (
     BluetoothChange,
     BluetoothScanningMode,
     BluetoothServiceInfoBleak,
+    async_clear_advertisement_history,
 )
 from homeassistant.components.bluetooth.passive_update_coordinator import (
     PassiveBluetoothDataUpdateCoordinator,
@@ -70,6 +71,9 @@ class GoveeBlePlugCoordinator(PassiveBluetoothDataUpdateCoordinator):
         async with self._command_lock:
             await H5082(self._ble_device).set_outlet(outlet, on, self._key)
         self.states[outlet] = on
+        # Identical advertisements are dropped, so a repeat of the previous
+        # report could not otherwise replace the assumed state.
+        async_clear_advertisement_history(self.hass, self.address)
         self.async_update_listeners()
 
     async def async_read_versions(self) -> tuple[str, str]:

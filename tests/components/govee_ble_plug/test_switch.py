@@ -87,6 +87,20 @@ async def test_turn_on_off(
     assert hass.states.get(entity).state == expected
 
 
+async def test_report_replaces_assumed_state(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """An unchanged report after a command still replaces the assumed state."""
+    await setup_integration(hass, mock_config_entry, flags=0x00)
+    await hass.services.async_call(
+        SWITCH_DOMAIN, SERVICE_TURN_ON, {ATTR_ENTITY_ID: LEFT}, blocking=True
+    )
+    assert hass.states.get(LEFT).state == STATE_ON
+
+    await inject(hass, service_info(flags=0x00))
+    assert hass.states.get(LEFT).state == STATE_OFF
+
+
 async def test_command_failure(
     hass: HomeAssistant, mock_config_entry: MockConfigEntry, mock_plug: MagicMock
 ) -> None:

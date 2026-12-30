@@ -24,11 +24,13 @@ async def _finish_pairing(hass: HomeAssistant, flow_id: str) -> dict:
 
 
 async def _discover(hass: HomeAssistant) -> dict:
-    """Advertise a plug and return the flow the manifest matcher starts."""
-    await inject(hass, service_info())
-    [flow] = hass.config_entries.flow.async_progress_by_handler(DOMAIN)
-    assert flow["context"]["source"] == SOURCE_BLUETOOTH
-    return flow
+    """Start the flow a Bluetooth discovery of the plug starts."""
+    # Another model's name makes the address connectable without the manifest
+    # matcher starting a second flow.
+    await inject(hass, service_info(name=OTHER_MODEL))
+    return await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_BLUETOOTH}, data=service_info()
+    )
 
 
 async def test_bluetooth_discovery_pairs(hass: HomeAssistant) -> None:
@@ -117,8 +119,11 @@ async def test_bluetooth_already_configured(
     assert result["reason"] == "already_configured"
 
 
-async def test_user_picks_discovered_plug(hass: HomeAssistant) -> None:
-    """The user step lists discovered plugs and pairs the chosen one."""
+async def test_user_picks_discovered_plug(
+    hass: HomeAssistant, mock_plug: MagicMock
+) -> None:
+    """The user step lists discovered plugs and pairs the chosen one after a retry."""
+    mock_plug.pair.side_effect = [PlugTimeoutError("no press"), KEY]
     await inject(hass, service_info())
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": SOURCE_USER}
@@ -131,7 +136,13 @@ async def test_user_picks_discovered_plug(hass: HomeAssistant) -> None:
     )
     assert result["type"] is FlowResultType.SHOW_PROGRESS
     result = await _finish_pairing(hass, result["flow_id"])
+    assert result["step_id"] == "pair_failed"
+    assert result["errors"] == {"base": "pairing_timeout"}
+
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    result = await _finish_pairing(hass, result["flow_id"])
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == {CONF_KEY: KEY.hex()}
     assert result["result"].unique_id == ADDRESS
 
 
@@ -146,9 +157,10 @@ async def test_user_without_plugs(hass: HomeAssistant) -> None:
 
 
 async def test_reauth_stores_new_key(
-    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry, mock_plug: MagicMock
 ) -> None:
-    """Reauthentication pairs again and replaces the stored key."""
+    """Reauthentication pairs again after a retry and replaces the stored key."""
+    mock_plug.pair.side_effect = [PlugTimeoutError("no press"), KEY]
     mock_config_entry.add_to_hass(hass)
     hass.config_entries.async_update_entry(
         mock_config_entry, data={CONF_KEY: "00" * 16}
@@ -160,6 +172,11 @@ async def test_reauth_stores_new_key(
 
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.SHOW_PROGRESS
+    result = await _finish_pairing(hass, result["flow_id"])
+    assert result["step_id"] == "pair_failed"
+    assert result["errors"] == {"base": "pairing_timeout"}
+
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
     result = await _finish_pairing(hass, result["flow_id"])
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reauth_successful"
