@@ -6,9 +6,7 @@ rules:
   appropriate-polling:
     status: exempt
     comment: The integration does not poll; state comes from advertisements.
-  brands:
-    status: todo
-    comment: The brands repository has no images for this domain yet.
+  brands: done
   common-modules: done
   config-flow-test-coverage: done
   config-flow: done
@@ -19,15 +17,9 @@ rules:
   docs-conditions:
     status: exempt
     comment: The integration does not provide conditions.
-  docs-high-level-description:
-    status: todo
-    comment: The integration has no documentation page yet.
-  docs-installation-instructions:
-    status: todo
-    comment: The integration has no documentation page yet.
-  docs-removal-instructions:
-    status: todo
-    comment: The integration has no documentation page yet.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
   docs-triggers:
     status: exempt
     comment: The integration does not provide triggers.
@@ -45,9 +37,7 @@ rules:
   docs-configuration-parameters:
     status: exempt
     comment: The integration has no options flow.
-  docs-installation-parameters:
-    status: todo
-    comment: The integration has no documentation page yet.
+  docs-installation-parameters: done
   entity-unavailable: done
   integration-owner: done
   log-when-unavailable:
