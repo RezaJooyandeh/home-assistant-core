@@ -6,7 +6,9 @@ rules:
   appropriate-polling:
     status: exempt
     comment: The integration does not poll; state comes from advertisements.
-  brands: done
+  brands:
+    status: todo
+    comment: The brands repository has no images for this domain yet.
   common-modules: done
   config-flow-test-coverage: done
   config-flow: done
